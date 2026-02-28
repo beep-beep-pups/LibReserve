@@ -18,9 +18,7 @@ User-Agent:Chrome/120.0.0.0 Safari/537.36
 ```
 {
   "email": "example@gmail.com",
-  "password": "Pass1234",
-  "name": "Иван Иванов",
-  "phone": "+123456789"
+  "password": "Pass1234"
 }
 ```
 ### Коды ответов:
@@ -37,12 +35,11 @@ Server: nginx
 ```
 {
   "email": "example@gmail.com",
-  "name": "Иван Иванов",
   "userID": "1235123"
 }
 ```
 
-###  400 Bad Request - некорректные данные
+###  409 Conflict - некорректные данные
 #### Заголовок ответа
 ```
 Content-Encoding: gzip
@@ -72,7 +69,7 @@ Server: nginx
 ## 2. Авторизация
 #### Method: POST
 #### URI: /api/auth/login
-#### Описание: Аутентификация пользователя и получение токена
+#### Описание: Аутентификация пользователя
 ### Заголовок запроса:
 ```
 Accept:text/html,application/xhtml+xml
@@ -103,7 +100,6 @@ Server: nginx
 {
   "user": {
     "email": "example@gmail.com",
-    "name": "Иван Иванов",
     "userID": "1235123"
   }
 }
@@ -113,13 +109,39 @@ Server: nginx
 #### Заголовок ответа
 ```
 Content-Encoding: gzip
-Content-Length: 64
+Content-Length: 67
 Content-Type: application/json; charset=UTF-8
 Server: nginx
 ```
 #### Тело ответа
 ```
 {"error": "Неверный email или пароль"}
+```
+
+###  422 Unprocessable Entity - учётные данные не найдены
+#### Заголовок ответа
+```
+Content-Encoding: gzip
+Content-Length: 64
+Content-Type: application/json; charset=UTF-8
+Server: nginx
+```
+#### Тело ответа
+```
+{"error": "Email не найден"}
+```
+
+###  429 To Many Request - слишком много запросов
+#### Заголовок ответа
+```
+Content-Encoding: gzip
+Content-Length: 64
+Content-Type: application/json; charset=UTF-8
+Server: nginx
+```
+#### Тело ответа
+```
+{"error": "Ввод данных ограничен. Попробуйте через N секунд\минут"}
 ```
 
 ## 3. Показ доступных книг
@@ -159,7 +181,7 @@ Server: nginx
 }
 ```
 
-###  204 No Content - книги не найдены
+###  404 Not Found - книги не найдены
 #### Заголовок ответа
 ```
 Content-Encoding: gzip
@@ -177,6 +199,7 @@ Server: nginx
 #### URI: /api/recommendations/{"userID"}
 #### Описание: Получение рекомендаций книг
 ### Коды ответов:
+
 ###  200 OK - успешное получение рекомендаций
 #### Заголовок ответа
 ```
@@ -212,7 +235,7 @@ Server: nginx
 {"error": "Требуется авторизация"}
 ```
 
-###  404 Not Found - недостаточно данных для рекомендаций
+###  428 Precondition Required - Требуется выполнить предварительное условие(пройти тест)
 #### Заголовок ответа
 ```
 Content-Encoding: gzip
@@ -222,7 +245,7 @@ Server: nginx
 ```
 #### Тело ответа
 ```
-{"message": "Нету рекомендаций"}
+{"message": "Пройдите тест для получения рекомендаций"}
 ```
 
 ## 5. Карта доступных библиотек
@@ -253,7 +276,7 @@ Server: nginx
 }
 ```
 
-### 204 No Content - библиотеки не найдены 
+### 500 Internal Server Error - Ошибка сервера 
 #### Заголовок ответа
 ```
 Content-Encoding: gzip
@@ -263,5 +286,5 @@ Server: nginx
 ```
 #### Тело ответа
 ```
-{"error":  "Библиотеки не найдены"}
+{"error":  "Библиотеки не найдены, попробуйте позже"}
 ```
